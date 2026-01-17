@@ -1,0 +1,29 @@
+:root {
+  --bright-snow: #f8f9faff;
+  --platinum: #e9ecefff;
+  --alabaster-grey: #dee2e6ff;
+  --pale-slate: #ced4daff;
+  --pale-slate-2: #adb5bdff;
+  --slate-grey: #6c757dff;
+  --iron-grey: #495057ff;
+  --gunmetal: #343a40ff;
+  --carbon-black: #212529ff;
+  --magenta: #e05780;
+}
+
+html, body, #app {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
