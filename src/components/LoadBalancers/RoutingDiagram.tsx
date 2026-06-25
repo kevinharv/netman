@@ -1,10 +1,9 @@
 import { useRef } from "react";
-import { Card, CardContent, Typography, Box } from "@mui/material";
-import PublicIcon from "@mui/icons-material/Public";
-import CloudIcon from "@mui/icons-material/Cloud";
+import { Globe2, Cloud } from "lucide-react";
 import RoutingLine from "./RoutingLine";
 import NodeIcon from "./NodeIcon";
 import useSize from "@/hooks/useSize";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 type RoutingDiagramProps = {
   westActive: boolean;
@@ -13,11 +12,10 @@ type RoutingDiagramProps = {
 
 export default function RoutingDiagram({ westActive, eastActive }: RoutingDiagramProps) {
   const vbW = 420;
-  const vbH = 220; // reduced height to tighten vertical spacing
+  const vbH = 220;
 
   const baseNodes = {
     source: { x: 210, y: 28, label: "Client" },
-    // push destinations closer to the left/right edges
     destA: { x: 50, y: 170, label: "West" },
     destB: { x: 370, y: 170, label: "East" },
   };
@@ -37,28 +35,25 @@ export default function RoutingDiagram({ westActive, eastActive }: RoutingDiagra
   };
 
   return (
-    <Card variant="outlined" sx={{ width: "100%", p: 1 }}>
-      <CardContent sx={{ py: 1, px: 1 }}>
-        <Typography variant="h6" sx={{ mb: 1 }}>
-          DNS Routing
-        </Typography>
-
-        <Box sx={{ position: "relative", width: "100%" }} ref={containerRef}>
+    <Card className="w-full border-slate-800 bg-slate-950/70">
+      <CardHeader className="pb-2">
+        <CardTitle>DNS Routing</CardTitle>
+        <CardDescription>Traffic paths for the active regions.</CardDescription>
+      </CardHeader>
+      <CardContent className="px-3 py-2">
+        <div className="relative w-full" ref={containerRef}>
           <svg width={size.width} height={size.height} style={{ display: "block" }}>
-            {/* base static links (thin, neutral) */}
-            <line x1={nodes.source.x} y1={nodes.source.y} x2={nodes.destA.x} y2={nodes.destA.y} stroke="#cfd8dc" strokeWidth={1.5} />
-            <line x1={nodes.source.x} y1={nodes.source.y} x2={nodes.destB.x} y2={nodes.destB.y} stroke="#cfd8dc" strokeWidth={1.5} />
+            <line x1={nodes.source.x} y1={nodes.source.y} x2={nodes.destA.x} y2={nodes.destA.y} stroke="#475569" strokeWidth={1.5} />
+            <line x1={nodes.source.x} y1={nodes.source.y} x2={nodes.destB.x} y2={nodes.destB.y} stroke="#475569" strokeWidth={1.5} />
 
-            {/* animated dashed lines (encapsulated component) */}
             <RoutingLine x1={nodes.source.x} y1={nodes.source.y} x2={nodes.destA.x} y2={nodes.destA.y} dash={dashPattern} active={westActive} />
             <RoutingLine x1={nodes.source.x} y1={nodes.source.y} x2={nodes.destB.x} y2={nodes.destB.y} dash={dashPattern} active={eastActive} />
           </svg>
 
-          {/* overlay icons positioned using computed pixel coords */}
-          <NodeIcon x={nodes.source.x} y={nodes.source.y} icon={<PublicIcon />} label={nodes.source.label} size={36} offsetY={-45} />
-          <NodeIcon x={nodes.destA.x} y={nodes.destA.y} icon={<CloudIcon color={westActive ? "primary" : "action"} />} label={nodes.destA.label} size={34} offsetY={-45} />
-          <NodeIcon x={nodes.destB.x} y={nodes.destB.y} icon={<CloudIcon color={eastActive ? "primary" : "action"} />} label={nodes.destB.label} size={34} offsetY={-45} />
-        </Box>
+          <NodeIcon x={nodes.source.x} y={nodes.source.y} icon={<Globe2 className="h-8 w-8" />} label={nodes.source.label} size={36} offsetY={-45} />
+          <NodeIcon x={nodes.destA.x} y={nodes.destA.y} icon={<Cloud className={westActive ? "h-7 w-7 text-blue-400" : "h-7 w-7 text-slate-500"} />} label={nodes.destA.label} size={34} offsetY={-45} />
+          <NodeIcon x={nodes.destB.x} y={nodes.destB.y} icon={<Cloud className={eastActive ? "h-7 w-7 text-blue-400" : "h-7 w-7 text-slate-500"} />} label={nodes.destB.label} size={34} offsetY={-45} />
+        </div>
       </CardContent>
     </Card>
   );

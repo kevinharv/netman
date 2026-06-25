@@ -10,14 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PlatformInfrastructureRouteImport } from './routes/platform/infrastructure'
+import { Route as PlatformDnsRouteImport } from './routes/platform/dns'
+import { Route as OperationsTroubleshootingRouteImport } from './routes/operations/troubleshooting'
+import { Route as OperationsStatusRouteImport } from './routes/operations/status'
 import { Route as LbRoutingRouteImport } from './routes/lb/routing'
 import { Route as LbPoolsRouteImport } from './routes/lb/pools'
 import { Route as LbHealthchecksRouteImport } from './routes/lb/healthchecks'
 import { Route as DnsRecordsRouteImport } from './routes/dns/records'
+import { Route as DeveloperSelfServiceRouteImport } from './routes/developer/self-service'
+import { Route as DeveloperEnvironmentsRouteImport } from './routes/developer/environments'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformInfrastructureRoute = PlatformInfrastructureRouteImport.update({
+  id: '/platform/infrastructure',
+  path: '/platform/infrastructure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformDnsRoute = PlatformDnsRouteImport.update({
+  id: '/platform/dns',
+  path: '/platform/dns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OperationsTroubleshootingRoute =
+  OperationsTroubleshootingRouteImport.update({
+    id: '/operations/troubleshooting',
+    path: '/operations/troubleshooting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OperationsStatusRoute = OperationsStatusRouteImport.update({
+  id: '/operations/status',
+  path: '/operations/status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LbRoutingRoute = LbRoutingRouteImport.update({
@@ -40,54 +67,111 @@ const DnsRecordsRoute = DnsRecordsRouteImport.update({
   path: '/dns/records',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeveloperSelfServiceRoute = DeveloperSelfServiceRouteImport.update({
+  id: '/developer/self-service',
+  path: '/developer/self-service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeveloperEnvironmentsRoute = DeveloperEnvironmentsRouteImport.update({
+  id: '/developer/environments',
+  path: '/developer/environments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/developer/environments': typeof DeveloperEnvironmentsRoute
+  '/developer/self-service': typeof DeveloperSelfServiceRoute
   '/dns/records': typeof DnsRecordsRoute
   '/lb/healthchecks': typeof LbHealthchecksRoute
   '/lb/pools': typeof LbPoolsRoute
   '/lb/routing': typeof LbRoutingRoute
+  '/operations/status': typeof OperationsStatusRoute
+  '/operations/troubleshooting': typeof OperationsTroubleshootingRoute
+  '/platform/dns': typeof PlatformDnsRoute
+  '/platform/infrastructure': typeof PlatformInfrastructureRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/developer/environments': typeof DeveloperEnvironmentsRoute
+  '/developer/self-service': typeof DeveloperSelfServiceRoute
   '/dns/records': typeof DnsRecordsRoute
   '/lb/healthchecks': typeof LbHealthchecksRoute
   '/lb/pools': typeof LbPoolsRoute
   '/lb/routing': typeof LbRoutingRoute
+  '/operations/status': typeof OperationsStatusRoute
+  '/operations/troubleshooting': typeof OperationsTroubleshootingRoute
+  '/platform/dns': typeof PlatformDnsRoute
+  '/platform/infrastructure': typeof PlatformInfrastructureRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/developer/environments': typeof DeveloperEnvironmentsRoute
+  '/developer/self-service': typeof DeveloperSelfServiceRoute
   '/dns/records': typeof DnsRecordsRoute
   '/lb/healthchecks': typeof LbHealthchecksRoute
   '/lb/pools': typeof LbPoolsRoute
   '/lb/routing': typeof LbRoutingRoute
+  '/operations/status': typeof OperationsStatusRoute
+  '/operations/troubleshooting': typeof OperationsTroubleshootingRoute
+  '/platform/dns': typeof PlatformDnsRoute
+  '/platform/infrastructure': typeof PlatformInfrastructureRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/developer/environments'
+    | '/developer/self-service'
     | '/dns/records'
     | '/lb/healthchecks'
     | '/lb/pools'
     | '/lb/routing'
+    | '/operations/status'
+    | '/operations/troubleshooting'
+    | '/platform/dns'
+    | '/platform/infrastructure'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dns/records' | '/lb/healthchecks' | '/lb/pools' | '/lb/routing'
+  to:
+    | '/'
+    | '/developer/environments'
+    | '/developer/self-service'
+    | '/dns/records'
+    | '/lb/healthchecks'
+    | '/lb/pools'
+    | '/lb/routing'
+    | '/operations/status'
+    | '/operations/troubleshooting'
+    | '/platform/dns'
+    | '/platform/infrastructure'
   id:
     | '__root__'
     | '/'
+    | '/developer/environments'
+    | '/developer/self-service'
     | '/dns/records'
     | '/lb/healthchecks'
     | '/lb/pools'
     | '/lb/routing'
+    | '/operations/status'
+    | '/operations/troubleshooting'
+    | '/platform/dns'
+    | '/platform/infrastructure'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeveloperEnvironmentsRoute: typeof DeveloperEnvironmentsRoute
+  DeveloperSelfServiceRoute: typeof DeveloperSelfServiceRoute
   DnsRecordsRoute: typeof DnsRecordsRoute
   LbHealthchecksRoute: typeof LbHealthchecksRoute
   LbPoolsRoute: typeof LbPoolsRoute
   LbRoutingRoute: typeof LbRoutingRoute
+  OperationsStatusRoute: typeof OperationsStatusRoute
+  OperationsTroubleshootingRoute: typeof OperationsTroubleshootingRoute
+  PlatformDnsRoute: typeof PlatformDnsRoute
+  PlatformInfrastructureRoute: typeof PlatformInfrastructureRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -97,6 +181,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/infrastructure': {
+      id: '/platform/infrastructure'
+      path: '/platform/infrastructure'
+      fullPath: '/platform/infrastructure'
+      preLoaderRoute: typeof PlatformInfrastructureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/dns': {
+      id: '/platform/dns'
+      path: '/platform/dns'
+      fullPath: '/platform/dns'
+      preLoaderRoute: typeof PlatformDnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/operations/troubleshooting': {
+      id: '/operations/troubleshooting'
+      path: '/operations/troubleshooting'
+      fullPath: '/operations/troubleshooting'
+      preLoaderRoute: typeof OperationsTroubleshootingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/operations/status': {
+      id: '/operations/status'
+      path: '/operations/status'
+      fullPath: '/operations/status'
+      preLoaderRoute: typeof OperationsStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lb/routing': {
@@ -127,15 +239,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DnsRecordsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/developer/self-service': {
+      id: '/developer/self-service'
+      path: '/developer/self-service'
+      fullPath: '/developer/self-service'
+      preLoaderRoute: typeof DeveloperSelfServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/developer/environments': {
+      id: '/developer/environments'
+      path: '/developer/environments'
+      fullPath: '/developer/environments'
+      preLoaderRoute: typeof DeveloperEnvironmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeveloperEnvironmentsRoute: DeveloperEnvironmentsRoute,
+  DeveloperSelfServiceRoute: DeveloperSelfServiceRoute,
   DnsRecordsRoute: DnsRecordsRoute,
   LbHealthchecksRoute: LbHealthchecksRoute,
   LbPoolsRoute: LbPoolsRoute,
   LbRoutingRoute: LbRoutingRoute,
+  OperationsStatusRoute: OperationsStatusRoute,
+  OperationsTroubleshootingRoute: OperationsTroubleshootingRoute,
+  PlatformDnsRoute: PlatformDnsRoute,
+  PlatformInfrastructureRoute: PlatformInfrastructureRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

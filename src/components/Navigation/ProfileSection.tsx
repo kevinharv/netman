@@ -1,43 +1,50 @@
-import { Box, Avatar, Typography, IconButton, Button } from "@mui/material";
-import { Logout, Brightness4 } from "@mui/icons-material";
+import { Bell, LogOut, MoonStar, Sun } from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
-export default function ProfileSection() {
+type ThemeMode = "dark" | "light";
+type RoleMode = "Engineer" | "Operations" | "Developer";
+
+interface ProfileSectionProps {
+  role: RoleMode;
+  theme: ThemeMode;
+  onThemeToggle: () => void;
+}
+
+export default function ProfileSection({ role, theme, onThemeToggle }: ProfileSectionProps) {
   return (
-    <Box
-      component="footer"
-      sx={{
-        borderTop: (theme) => `1px solid ${theme.palette.divider}`,
-        pt: 1,
-        mt: 2,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-      }}
-    >
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <Box>
-          <Typography variant="body2">Kevin</Typography>
-          <Typography variant="caption" color="text.secondary">
-            Software Engineer
-          </Typography>
-        </Box>
-      </Box>
+    <footer className="mt-4 space-y-3 border-t border-[hsl(var(--border))] pt-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Avatar className="h-8 w-8 border border-[hsl(var(--border))]">
+            <AvatarFallback>KV</AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="text-sm font-medium text-[hsl(var(--foreground))]">Kevin</p>
+            <p className="text-xs text-[hsl(var(--muted-foreground))]">{role}</p>
+          </div>
+        </div>
 
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <IconButton
-          size="small"
-          onClick={() => alert("Changing theme")}
-          aria-label="toggle theme"
-        >
-          <Brightness4 fontSize="small" color={"inherit"} />
-        </IconButton>
-        <Button
-          variant="text"
-          startIcon={<Logout />}
-          onClick={() => alert("Logging out")}
-          sx={{ color: "text.primary" }}
-        />
-      </Box>
-    </Box>
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon" aria-label="Notifications" className="h-8 w-8">
+            <Bell className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Toggle theme"
+            className="h-8 w-8"
+            type="button"
+            onClick={onThemeToggle}
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <MoonStar className="h-4 w-4" />}
+          </Button>
+          <Button variant="ghost" size="icon" aria-label="Log out" className="h-8 w-8">
+            <LogOut className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+
+    </footer>
   );
 }

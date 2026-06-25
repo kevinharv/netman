@@ -1,5 +1,4 @@
 import React from "react";
-import { Box, Typography } from "@mui/material";
 
 export default function NavigationSection({
   title,
@@ -9,22 +8,11 @@ export default function NavigationSection({
   children?: React.ReactNode;
 }) {
   return (
-    <Box sx={{ mt: 2 }}>
-      <Typography
-        variant="subtitle2"
-        sx={{
-          px: 1,
-          py: 0.5,
-          color: "text.primary",
-          textTransform: "uppercase",
-          fontWeight: 700,
-          fontSize: 18,
-        }}
-      >
+    <div className="space-y-2">
+      <h3 className="px-2 text-[10px] font-medium uppercase tracking-[0.24em] text-[hsl(var(--muted-foreground))]">
         {title}
-      </Typography>
-
-      <Box>{children}</Box>
-    </Box>
+      </h3>
+      <div className="space-y-1">{children}</div>
+    </div>
   );
 }
