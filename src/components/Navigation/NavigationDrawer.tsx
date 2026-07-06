@@ -1,5 +1,6 @@
 import { type ReactElement } from "react";
 import {
+<<<<<<< HEAD
   Activity,
   Boxes,
   Code2,
@@ -7,9 +8,24 @@ import {
   ServerCog,
   Wrench,
 } from "lucide-react";
+=======
+  AdsClick,
+  AltRoute,
+  AssignmentOutlined,
+  BuildOutlined,
+  CheckCircleOutline,
+  DnsOutlined,
+  GroupWorkOutlined,
+  HealthAndSafetyOutlined,
+  History,
+  LocationOnOutlined,
+} from "@mui/icons-material";
+import { Box, Divider, Typography } from "@mui/material";
+>>>>>>> 19e5973 (feat: revert to MUI; start themeing)
 import NavigationEntry from "./NavigationEntry";
 import NavigationSection from "./NavigationSection";
 import ProfileSection from "./ProfileSection";
+import { theme } from "@/theme";
 
 const sectionsByRole: Record<RoleMode, Array<{ title: string; entries: Array<{ to: string; icon: ReactElement; name: string }> }>> = {
   Engineer: [
@@ -73,6 +89,7 @@ interface NavigationDrawerProps {
 
 export default function NavigationDrawer({ role, onRoleChange, theme, onThemeToggle }: NavigationDrawerProps) {
   return (
+<<<<<<< HEAD
     <aside className="flex h-full w-72 flex-col border-r border-[hsl(var(--border))] bg-[hsl(var(--card))]/95 p-4">
       <div className="space-y-3 px-2 pb-4">
         <div className="flex items-center gap-3">
@@ -84,6 +101,28 @@ export default function NavigationDrawer({ role, onRoleChange, theme, onThemeTog
             <p className="text-xs text-[hsl(var(--muted-foreground))]">{role} workspace</p>
           </div>
         </div>
+=======
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        width: "15%",
+        backgroundColor: theme.palette.primary.main,
+        p: 2,
+      }}
+    >
+      <Box sx={{ display: "flex", alignItems: "center" }}>
+        <Typography
+          variant="h5"
+          width={"100%"}
+          align="center"
+          sx={{ fontWeight: "medium", color: theme.palette.text.primary }}
+        >
+          Network Manager
+        </Typography>
+        <Divider />
+      </Box>
+>>>>>>> 19e5973 (feat: revert to MUI; start themeing)
 
         <label className="block">
           <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.2em] text-[hsl(var(--muted-foreground))]">

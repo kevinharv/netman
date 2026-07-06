@@ -121,6 +121,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+<<<<<<< HEAD
     | '/'
     | '/developer/environments'
     | '/developer/self-service'
@@ -132,6 +133,9 @@ export interface FileRouteTypes {
     | '/operations/troubleshooting'
     | '/platform/dns'
     | '/platform/infrastructure'
+=======
+    '/' | '/dns/records' | '/lb/healthchecks' | '/lb/pools' | '/lb/routing'
+>>>>>>> 19e5973 (feat: revert to MUI; start themeing)
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
